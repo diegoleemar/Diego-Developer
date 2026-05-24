@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Desarrollador web freelancer. Desarrollo web, frontend, backend, APIs, optimización y más.">
+  <meta property="og:title" content="Dev Freelancer | Desarrollo Web Profesional">
+  <title>Dev Freelancer | Desarrollo Web</title>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: #0A0A0A;
+      --bg-secondary: #111111;
+      --bg-card: #1A1A1A;
+      --bg-card-hover: #222222;
+      --text-primary: #F0F0F0;
+      --text-secondary: #888888;
+      --text-muted: #555555;
+      --border-color: #2A2A2A;
+      --border-hover: #444444;
+      --accent: #FFFFFF;
+      --accent-muted: rgba(255,255,255,0.05);
+      --font: 'Inter', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      cursor: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #444;
+      border-radius: 2px;
+    }
+
+    /* === CURSOR === */
+    #cursor {
+      position: fixed;
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid rgba(255,255,255,0.4);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s, height 0.3s, background 0.3s;
+    }
+
+    #cursor.hover {
+      width: 48px;
+      height: 48px;
+      background: rgba(255,255,255,0.03);
+      border-color: rgba(255,255,255,0.15);
+    }
+
+    /* === SECTION TITLE === */
+    .section-title {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 300;
+      text-align: center;
+      margin-bottom: 60px;
+      letter-spacing: -0.5px;
+      color: var(--text-primary);
+    }
+
+    .section-title span {
+      color: var(--text-muted);
+    }
+
+    /* === NAVBAR === */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 9999;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s, padding 0.3s, backdrop-filter 0.3s;
+    }
+
+    #navbar.scrolled {
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(16px);
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-logo {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo span {
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      transition: color 0.3s;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-cta {
+      padding: 8px 20px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      color: var(--text-primary) !important;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .nav-cta:hover {
+      background: var(--bg-card);
+      border-color: var(--border-hover);
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .nav-toggle span {
+      width: 24px;
+      height: 1px;
+      background: var(--text-primary);
+      transition: 0.3s;
+    }
+
+    /* === HERO === */
+    #hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      background: var(--bg-primary);
+    }
+
+    #particles-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 0 24px;
+    }
+
+    .hero-tagline {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-weight: 400;
+    }
+
+    .hero-title {
+      font-size: clamp(42px, 8vw, 80px);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--text-primary);
+      margin-bottom: 28px;
+      letter-spacing: -1.5px;
+    }
+
+    .hero-title span {
+      display: block;
+    }
+
+    .hero-title .thin {
+      font-weight: 200;
+      color: var(--text-secondary);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(15px, 1.5vw, 17px);
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 4px;
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: inline-block;
+      border: none;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-card);
+      border-color: var(--border-hover);
+    }
+
+    .btn-solid {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      border: 1px solid var(--text-primary);
+    }
+
+    .btn-solid:hover {
+      opacity: 0.85;
+    }
+
+    .scroll-arrow {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      color: var(--text-muted);
+      font-size: 14px;
+      animation: bounce 2s infinite;
+      cursor: pointer;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 300;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* === WHY ME === */
+    #why-me {
+      padding: 120px 0;
+      background: var(--bg-secondary);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border-color);
+    }
+
+    .why-card {
+      background: var(--bg-secondary);
+      padding: 60px 40px;
+      text-align: center;
+      transition: background 0.3s;
+    }
+
+    .why-card:hover {
+      background: var(--bg-card);
+    }
+
+    .why-card .icon {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 24px;
+      display: block;
+    }
+
+    .why-card .icon svg {
+      width: 100%;
+      height: 100%;
+      stroke: var(--text-secondary);
+      stroke-width: 1.5;
+      fill: none;
+    }
+
+    .why-card h3 {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+    }
+
+    .why-card p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .counter-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin-top: 80px;
+      background: var(--border-color);
+      text-align: center;
+    }
+
+    .counter-item {
+      background: var(--bg-secondary);
+      padding: 40px 20px;
+    }
+
+    .counter-item .number {
+      font-size: 44px;
+      font-weight: 300;
+      color: var(--text-primary);
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+
+    .counter-item .label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 400;
+    }
+
+    /* === SERVICIOS === */
+    #servicios {
+      padding: 120px 0;
+      background: var(--bg-primary);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border-color);
+    }
+
+    .service-card {
+      background: var(--bg-primary);
+      padding: 48px 36px;
+      transition: background 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card:hover {
+      background: var(--bg-card);
+    }
+
+    .service-card .icon {
+      width: 32px;
+      height: 32px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .service-card .icon svg {
+      width: 100%;
+      height: 100%;
+      stroke: var(--text-secondary);
+      stroke-width: 1.5;
+      fill: none;
+    }
+
+    .service-card h3 {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      letter-spacing: -0.3px;
+    }
+
+    .service-card p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.7;
+      font-weight: 300;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .service-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      font-size: 11px;
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      border-radius: 2px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-weight: 400;
+      align-self: flex-start;
+      transition: border-color 0.3s, color 0.3s;
+    }
+
+    .service-card:hover .service-tag {
+      border-color: var(--border-hover);
+      color: var(--text-secondary);
+    }
+
+    /* === PROCESS === */
+    #process {
+      padding: 120px 0;
+      background: var(--bg-secondary);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border-color);
+    }
+
+    .process-step {
+      background: var(--bg-secondary);
+      padding: 48px 36px;
+      transition: background 0.3s;
+    }
+
+    .process-step:hover {
+      background: var(--bg-card);
+    }
+
+    .process-step .step-num {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      font-weight: 400;
+    }
+
+    .process-step .icon {
+      width: 28px;
+      height: 28px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .process-step .icon svg {
+      width: 100%;
+      height: 100%;
+      stroke: var(--text-secondary);
+      stroke-width: 1.5;
+      fill: none;
+    }
+
+    .process-step h3 {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .process-step p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* === TECH STACK === */
+    #tech-stack {
+      padding: 100px 0;
+      background: var(--bg-primary);
+      overflow: hidden;
+    }
+
+    .marquee {
+      display: flex;
+      padding: 16px 0;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 12px;
+      animation: marquee-left 40s linear infinite;
+    }
+
+    .marquee-track.right {
+      animation: marquee-right 40s linear infinite;
+    }
+
+    @keyframes marquee-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes marquee-right {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    .tech-badge {
+      padding: 8px 18px;
+      border: 1px solid var(--border-color);
+      border-radius: 2px;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: all 0.3s;
+    }
+
+    .tech-badge:hover {
+      border-color: var(--text-muted);
+      color: var(--text-primary);
+    }
+
+    /* === PROYECTOS === */
+    /* Aquí irán proyectos reales. Por ahora se muestran placeholders */
+    #proyectos {
+      padding: 120px 0;
+      background: var(--bg-secondary);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border-color);
+    }
+
+    .project-card {
+      background: var(--bg-secondary);
+      padding: 40px 36px;
+      transition: background 0.3s;
+    }
+
+    .project-card:hover {
+      background: var(--bg-card);
+    }
+
+    .project-placeholder {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-color);
+      margin-bottom: 24px;
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 400;
+      transition: border-color 0.3s;
+    }
+
+    .project-card:hover .project-placeholder {
+      border-color: var(--border-hover);
+    }
+
+    .project-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-weight: 400;
+    }
+
+    .project-card h3 {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .project-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 16px;
+      font-weight: 300;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .project-tags span {
+      padding: 3px 8px;
+      font-size: 10px;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .project-link {
+      font-size: 13px;
+      color: var(--text-secondary);
+      transition: color 0.3s;
+      font-weight: 400;
+    }
+
+    .project-link:hover {
+      color: var(--text-primary);
+    }
+
+    /* === CTA === */
+    #cta {
+      padding: 140px 0;
+      background: var(--bg-primary);
+      text-align: center;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .cta-title {
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 300;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+
+    .cta-sub {
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .cta-btn {
+      padding: 16px 40px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 400;
+      transition: all 0.3s;
+      font-family: var(--font);
+      letter-spacing: 0.3px;
+    }
+
+    .cta-btn-primary {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      border: 1px solid var(--text-primary);
+    }
+
+    .cta-btn-primary:hover {
+      opacity: 0.85;
+    }
+
+    .cta-btn-outline {
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      background: transparent;
+    }
+
+    .cta-btn-outline:hover {
+      background: var(--bg-card);
+      border-color: var(--border-hover);
+    }
+
+    /* === FOOTER === */
+    #footer {
+      padding: 60px 0 30px;
+      background: var(--bg-primary);
+      border-top: 1px solid var(--border-color);
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-logo {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .footer-logo span {
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.3s;
+      font-weight: 400;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-social a {
+      color: var(--text-muted);
+      font-size: 13px;
+      transition: color 0.3s;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-social a:hover {
+      color: var(--text-primary);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    .footer-phone {
+      color: var(--text-secondary);
+    }
+
+    .footer-phone:hover {
+      color: var(--text-primary);
+    }
+
+    /* === WHATSAPP FLOAT === */
+    #whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9998;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+    }
+
+    #whatsapp-float:hover {
+      transform: scale(1.05);
+    }
+
+    #whatsapp-float svg {
+      width: 22px;
+      height: 22px;
+      fill: #fff;
+    }
+
+    .whatsapp-tooltip {
+      position: absolute;
+      right: 58px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 6px 14px;
+      font-size: 12px;
+      color: var(--text-primary);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      font-weight: 300;
+    }
+
+    #whatsapp-float:hover .whatsapp-tooltip {
+      opacity: 1;
+    }
+
+    .whatsapp-ripple {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 1.5px solid #25D366;
+      animation: ripple-wa 1.5s infinite;
+    }
+
+    @keyframes ripple-wa {
+      0% { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        flex-direction: column;
+        background: rgba(10,10,10,0.98);
+        backdrop-filter: blur(16px);
+        padding: 80px 40px;
+        transition: right 0.4s;
+        gap: 28px;
+        align-items: flex-start;
+      }
+
+      .nav-links.open {
+        right: 0;
+      }
+
+      .nav-toggle {
+        display: flex;
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .counter-row {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn {
+        width: 100%;
+        max-width: 280px;
+        text-align: center;
+      }
+
+      .why-card,
+      .service-card,
+      .process-step,
+      .project-card {
+        padding: 36px 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .section-title {
+        font-size: 26px;
+        margin-bottom: 40px;
+      }
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- === SVG DEFINITIONS === -->
+  <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="icon-bolt" viewBox="0 0 24 24">
+        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+      </symbol>
+      <symbol id="icon-cpu" viewBox="0 0 24 24">
+        <path d="M12 2L2 7v10l10 5 10-5V7l-10-5zm0 3.5l6.5 3.25v6.5L12 18.5l-6.5-3.25v-6.5L12 5.5zM12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 6c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
+      </symbol>
+      <symbol id="icon-trend" viewBox="0 0 24 24">
+        <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
+      </symbol>
+      <symbol id="icon-globe" viewBox="0 0 24 24">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+      </symbol>
+      <symbol id="icon-code" viewBox="0 0 24 24">
+        <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/>
+      </symbol>
+      <symbol id="icon-server" viewBox="0 0 24 24">
+        <path d="M20 2H4c-1.1 0-2 .9-2 2v4c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 6H4V4h16v4zM4 10c-1.1 0-2 .9-2 2v4c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-4c0-1.1-.9-2-2-2H4zm0 6v-4h16v4H4z"/>
+      </symbol>
+      <symbol id="icon-api" viewBox="0 0 24 24">
+        <path d="M22 12l-4-4v3H3v2h15v3l4-4z"/>
+      </symbol>
+      <symbol id="icon-speed" viewBox="0 0 24 24">
+        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+      </symbol>
+      <symbol id="icon-layers" viewBox="0 0 24 24">
+        <path d="M12 2L2 7l10 5 10-5-10-5zm0 5.5L6.5 7.5l5.5-2.7 5.5 2.7-5.5 2.7zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+      </symbol>
+      <symbol id="icon-react" viewBox="0 0 24 24">
+        <path d="M12 10.11c1.04 0 1.89.85 1.89 1.89s-.85 1.89-1.89 1.89-1.89-.85-1.89-1.89.85-1.89 1.89-1.89zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5.5 11.5c-.28.7-.7 1.34-1.21 1.88.3.84.48 1.76.48 2.62 0 .36-.04.7-.1 1.04-2.18.6-4.51.6-6.68 0-.06-.34-.1-.68-.1-1.04 0-.86.18-1.78.48-2.62-.51-.54-.93-1.18-1.21-1.88-.84.3-1.76.48-2.62.48-.36 0-.7-.04-1.04-.1-.6-2.18-.6-4.51 0-6.68.34-.06.68-.1 1.04-.1.86 0 1.78.18 2.62.48.28-.7.7-1.34 1.21-1.88-.3-.84-.48-1.76-.48-2.62 0-.36.04-.7.1-1.04 2.18-.6 4.51-.6 6.68 0 .06.34.1.68.1 1.04 0 .86-.18 1.78-.48 2.62.51.54.93 1.18 1.21 1.88.84-.3 1.76-.48 2.62-.48.36 0 .7.04 1.04.1.6 2.18.6 4.51 0 6.68-.34.06-.68.1-1.04.1-.86 0-1.78-.18-2.62-.48z"/>
+      </symbol>
+      <symbol id="icon-diamond" viewBox="0 0 24 24">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+      </symbol>
+      <symbol id="icon-hex" viewBox="0 0 24 24">
+        <path d="M12 2L2 7v10l10 5 10-5V7l-10-5z"/>
+      </symbol>
+      <symbol id="icon-cart" viewBox="0 0 24 24">
+        <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.17 14.75l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.86-7.01L19.42 4l-3.87 7H8.53L4.27 2H1v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25z"/>
+      </symbol>
+      <symbol id="icon-chat" viewBox="0 0 24 24">
+        <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/>
+      </symbol>
+      <symbol id="icon-mobile" viewBox="0 0 24 24">
+        <path d="M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 18H7V5h10v14z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- === CURSOR === -->
+  <div id="cursor"></div>
+
+  <!-- === WHATSAPP FLOAT === -->
+  <a id="whatsapp-float" href="https://wa.me/584120485660" target="_blank" rel="noopener">
+    <div class="whatsapp-ripple"></div>
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    <span class="whatsapp-tooltip">Escríbeme ahora</span>
+  </a>
+
+  <!-- === NAVBAR === -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">dev<span>.</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#process">Proceso</a></li>
+      <li><a href="#cta" class="nav-cta">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- === HERO === -->
+  <section id="hero">
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="hero-content">
+      <p class="hero-tagline" id="heroTagline">Juan Diego Molina</p>
+      <h1 class="hero-title" id="heroTitle">
+        <span>Desarrollador Web</span>
+        <span class="thin">Freelancer</span>
+      </h1>
+      <p class="hero-subtitle" id="heroSubtitle">
+        Construyo productos digitales — sitios web, aplicaciones, APIs y sistemas a medida. Enfoque en calidad, rendimiento y resultados reales.
+      </p>
+      <div class="hero-buttons" id="heroButtons">
+        <a href="#servicios" class="btn btn-outline">Ver servicios</a>
+        <a href="https://wa.me/584120485660" target="_blank" rel="noopener" class="btn btn-solid">Escribirme</a>
+      </div>
+    </div>
+
+    <a href="#why-me" class="scroll-arrow">Scroll</a>
+  </section>
+
+  <!-- === WHY ME === -->
+  <section id="why-me">
+    <div class="container">
+      <h2 class="section-title" id="whyTitle">Por qué <span>trabajar conmigo</span></h2>
+      <div class="why-grid" id="whyGrid">
+        <div class="why-card">
+          <span class="icon"><svg><use href="#icon-bolt"/></svg></span>
+          <h3>Entrega rápida</h3>
+          <p>Proyectos entregados en plazos cortos sin sacrificar calidad. Comunicación constante durante todo el proceso.</p>
+        </div>
+        <div class="why-card">
+          <span class="icon"><svg><use href="#icon-cpu"/></svg></span>
+          <h3>Tecnología actual</h3>
+          <p>Stack moderno y buenas prácticas. Código limpio, escalable y documentado para que tu proyecto crezca.</p>
+        </div>
+        <div class="why-card">
+          <span class="icon"><svg><use href="#icon-trend"/></svg></span>
+          <h3>Enfocado en resultados</h3>
+          <p>No solo entrego código, entrego soluciones que aportan valor real a tu negocio o proyecto.</p>
+        </div>
+      </div>
+
+      <div class="counter-row" id="counterRow">
+        <div class="counter-item">
+          <div class="number"><span id="countProjects">0</span>+</div>
+          <div class="label">Proyectos</div>
+        </div>
+        <div class="counter-item">
+          <div class="number"><span id="countYears">0</span>+</div>
+          <div class="label">Años de experiencia</div>
+        </div>
+        <div class="counter-item">
+          <div class="number"><span id="countSatisfaction">0</span>%</div>
+          <div class="label">Clientes satisfechos</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === SERVICIOS === -->
+  <section id="servicios">
+    <div class="container">
+      <h2 class="section-title">Servicios <span>de desarrollo</span></h2>
+      <div class="services-grid" id="servicesGrid">
+        <div class="service-card">
+          <span class="icon"><svg><use href="#icon-globe"/></svg></span>
+          <h3>Desarrollo Web</h3>
+          <p>Landing pages, sitios corporativos, portafolios y aplicaciones web completas. Responsive, optimizados y con buen SEO.</p>
+          <span class="service-tag">Frontend + Backend</span>
+        </div>
+        <div class="service-card">
+          <span class="icon"><svg><use href="#icon-layers"/></svg></span>
+          <h3>Frontend</h3>
+          <p>Interfaces modernas con React, Next.js o HTML/CSS/JS puro. Experiencia de usuario cuidada y diseño responsivo.</p>
+          <span class="service-tag">UI / UX</span>
+        </div>
+        <div class="service-card">
+          <span class="icon"><svg><use href="#icon-server"/></svg></span>
+          <h3>Backend</h3>
+          <p>APIs REST, autenticación, bases de datos y lógica del servidor. Sistemas robustos con Node.js, Python o PHP.</p>
+          <span class="service-tag">APIs + BD</span>
+        </div>
+        <div class="service-card">
+          <span class="icon"><svg><use href="#icon-api"/></svg></span>
+          <h3>Integraciones</h3>
+          <p>Conexión con servicios externos, pasarelas de pago, APIs de terceros, WhatsApp, email y más plataformas.</p>
+          <span class="service-tag">Terceros</span>
+        </div>
+        <div class="service-card">
+          <span class="icon"><svg><use href="#icon-speed"/></svg></span>
+          <h3>Optimización</h3>
+          <p>Mejora de velocidad, rendimiento web, SEO técnico y accesibilidad. Auditoría y corrección de problemas.</p>
+          <span class="service-tag">Performance</span>
+        </div>
+        <div class="service-card">
+          <span class="icon"><svg><use href="#icon-code"/></svg></span>
+          <h3>Mantenimiento</h3>
+          <p>Soporte técnico continuo, actualizaciones, corrección de errores y mejoras progresivas para tu sitio o app.</p>
+          <span class="service-tag">Soporte</span>
+        </div>
+        <div class="service-card">
+          <span class="icon"><svg><use href="#icon-cart"/></svg></span>
+          <h3>Tiendas en Línea</h3>
+          <p>E-commerce completo con catálogo, carrito de compras y pasarela de pagos integrada. Listo para vender.</p>
+          <span class="service-tag">E-commerce</span>
+        </div>
+        <div class="service-card">
+          <span class="icon"><svg><use href="#icon-chat"/></svg></span>
+          <h3>Chatbots con IA</h3>
+          <p>Bots inteligentes para WhatsApp y web. Atención 24/7, automatización de respuestas y generación de leads.</p>
+          <span class="service-tag">Chatbots</span>
+        </div>
+        <div class="service-card">
+          <span class="icon"><svg><use href="#icon-mobile"/></svg></span>
+          <h3>Desarrollo de Apps</h3>
+          <p>Aplicaciones web progresivas y móviles. Experiencias nativas con tecnologías modernas y buen rendimiento.</p>
+          <span class="service-tag">Apps</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === PROCESS === -->
+  <section id="process">
+    <div class="container">
+      <h2 class="section-title">Cómo <span>trabajo</span></h2>
+      <div class="process-grid">
+        <div class="process-step">
+          <div class="step-num">Paso 01</div>
+          <span class="icon"><svg><use href="#icon-bolt"/></svg></span>
+          <h3>Consulta</h3>
+          <p>Cuéntame tu idea o necesidad. Analizamos juntos el alcance y los objetivos del proyecto.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">Paso 02</div>
+          <span class="icon"><svg><use href="#icon-layers"/></svg></span>
+          <h3>Propuesta</h3>
+          <p>Recibes un presupuesto claro con tiempos definidos. Sin letra chica ni sorpresas.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">Paso 03</div>
+          <span class="icon"><svg><use href="#icon-code"/></svg></span>
+          <h3>Desarrollo</h3>
+          <p>Trabajo en tu proyecto con actualizaciones periódicas. Siempre sabes en qué punto estamos.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">Paso 04</div>
+          <span class="icon"><svg><use href="#icon-speed"/></svg></span>
+          <h3>Entrega</h3>
+          <p>Recibes el proyecto terminado, funcionando y te explico cómo gestionarlo por tu cuenta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === TECH STACK === -->
+  <section id="tech-stack">
+    <div class="container">
+      <h2 class="section-title">Tecnologías <span>que uso</span></h2>
+    </div>
+    <div class="marquee">
+      <div class="marquee-track" id="marqueeLeft">
+        <span class="tech-badge">JavaScript</span>
+        <span class="tech-badge">TypeScript</span>
+        <span class="tech-badge">React</span>
+        <span class="tech-badge">Next.js</span>
+        <span class="tech-badge">Node.js</span>
+        <span class="tech-badge">Python</span>
+        <span class="tech-badge">HTML / CSS</span>
+        <span class="tech-badge">Tailwind</span>
+        <span class="tech-badge">MongoDB</span>
+        <span class="tech-badge">PostgreSQL</span>
+        <span class="tech-badge">Git</span>
+        <span class="tech-badge">GitHub</span>
+        <span class="tech-badge">Vercel</span>
+        <span class="tech-badge">Firebase</span>
+        <span class="tech-badge">Stripe</span>
+        <span class="tech-badge">REST APIs</span>
+        <span class="tech-badge">Responsive</span>
+        <span class="tech-badge">SEO</span>
+        <!-- Duplicate -->
+        <span class="tech-badge">JavaScript</span>
+        <span class="tech-badge">TypeScript</span>
+        <span class="tech-badge">React</span>
+        <span class="tech-badge">Next.js</span>
+        <span class="tech-badge">Node.js</span>
+        <span class="tech-badge">Python</span>
+        <span class="tech-badge">HTML / CSS</span>
+        <span class="tech-badge">Tailwind</span>
+        <span class="tech-badge">MongoDB</span>
+        <span class="tech-badge">PostgreSQL</span>
+        <span class="tech-badge">Git</span>
+        <span class="tech-badge">GitHub</span>
+        <span class="tech-badge">Vercel</span>
+        <span class="tech-badge">Firebase</span>
+        <span class="tech-badge">Stripe</span>
+        <span class="tech-badge">REST APIs</span>
+        <span class="tech-badge">Responsive</span>
+        <span class="tech-badge">SEO</span>
+      </div>
+    </div>
+    <div class="marquee">
+      <div class="marquee-track right" id="marqueeRight">
+        <span class="tech-badge">SEO</span>
+        <span class="tech-badge">Responsive</span>
+        <span class="tech-badge">REST APIs</span>
+        <span class="tech-badge">Stripe</span>
+        <span class="tech-badge">Firebase</span>
+        <span class="tech-badge">Vercel</span>
+        <span class="tech-badge">GitHub</span>
+        <span class="tech-badge">Git</span>
+        <span class="tech-badge">PostgreSQL</span>
+        <span class="tech-badge">MongoDB</span>
+        <span class="tech-badge">Tailwind</span>
+        <span class="tech-badge">HTML / CSS</span>
+        <span class="tech-badge">Python</span>
+        <span class="tech-badge">Node.js</span>
+        <span class="tech-badge">Next.js</span>
+        <span class="tech-badge">React</span>
+        <span class="tech-badge">TypeScript</span>
+        <span class="tech-badge">JavaScript</span>
+        <!-- Duplicate -->
+        <span class="tech-badge">SEO</span>
+        <span class="tech-badge">Responsive</span>
+        <span class="tech-badge">REST APIs</span>
+        <span class="tech-badge">Stripe</span>
+        <span class="tech-badge">Firebase</span>
+        <span class="tech-badge">Vercel</span>
+        <span class="tech-badge">GitHub</span>
+        <span class="tech-badge">Git</span>
+        <span class="tech-badge">PostgreSQL</span>
+        <span class="tech-badge">MongoDB</span>
+        <span class="tech-badge">Tailwind</span>
+        <span class="tech-badge">HTML / CSS</span>
+        <span class="tech-badge">Python</span>
+        <span class="tech-badge">Node.js</span>
+        <span class="tech-badge">Next.js</span>
+        <span class="tech-badge">React</span>
+        <span class="tech-badge">TypeScript</span>
+        <span class="tech-badge">JavaScript</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- === PROYECTOS === -->
+  <!-- Aquí irán proyectos reales. Por ahora se muestran placeholders -->
+  <section id="proyectos">
+    <div class="container">
+      <h2 class="section-title">Proyectos <span>recientes</span></h2>
+      <div class="projects-grid" id="projectsGrid">
+        <div class="project-card">
+          <div class="project-placeholder">Proximamente</div>
+          <span class="project-badge">Web</span>
+          <h3>Nombre del proyecto</h3>
+          <p>Descripción breve del proyecto, los objetivos y resultados obtenidos para el cliente.</p>
+          <div class="project-tags">
+            <span>React</span>
+            <span>Next.js</span>
+            <span>Tailwind</span>
+          </div>
+          <a href="#" class="project-link">Ver proyecto →</a>
+        </div>
+        <div class="project-card">
+          <div class="project-placeholder">Proximamente</div>
+          <span class="project-badge">App</span>
+          <h3>Nombre del proyecto</h3>
+          <p>Descripción breve del proyecto, los objetivos y resultados obtenidos para el cliente.</p>
+          <div class="project-tags">
+            <span>Node.js</span>
+            <span>MongoDB</span>
+            <span>API</span>
+          </div>
+          <a href="#" class="project-link">Ver proyecto →</a>
+        </div>
+        <div class="project-card">
+          <div class="project-placeholder">Proximamente</div>
+          <span class="project-badge">Sistema</span>
+          <h3>Nombre del proyecto</h3>
+          <p>Descripción breve del proyecto, los objetivos y resultados obtenidos para el cliente.</p>
+          <div class="project-tags">
+            <span>Python</span>
+            <span>PostgreSQL</span>
+            <span>Docker</span>
+          </div>
+          <a href="#" class="project-link">Ver proyecto →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === CTA === -->
+  <section id="cta">
+    <div class="container">
+      <h2 class="cta-title" id="ctaTitle">¿Hablamos de tu proyecto?</h2>
+      <p class="cta-sub" id="ctaSub">La primera consulta es sin costo. Cuéntame tu idea y te propongo la mejor solución.</p>
+      <div class="cta-buttons" id="ctaButtons">
+        <a href="https://wa.me/584120485660" target="_blank" rel="noopener" class="cta-btn cta-btn-primary">WhatsApp</a>
+        <a href="tel:+584120485660" class="cta-btn cta-btn-outline">Llamar ahora</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- === FOOTER === -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">dev<span>.</span></div>
+        <ul class="footer-links">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#process">Proceso</a></li>
+          <li><a href="#cta">Contacto</a></li>
+        </ul>
+        <div class="footer-social">
+          <a href="#" aria-label="LinkedIn">LinkedIn</a>
+          <a href="#" aria-label="GitHub">GitHub</a>
+          <a href="#" aria-label="Instagram">Instagram</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2025 dev. &middot; <a href="tel:+584120485660" class="footer-phone">+58 412-048-5660</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* === CUSTOM CURSOR === */
+    const cursor = document.getElementById('cursor');
+    let mouseX = 0, mouseY = 0;
+    let cursorX = 0, cursorY = 0;
+
+    document.addEventListener('mousemove', e => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function animateCursor() {
+      cursorX += (mouseX - cursorX) * 0.12;
+      cursorY += (mouseY - cursorY) * 0.12;
+      cursor.style.left = cursorX + 'px';
+      cursor.style.top = cursorY + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    document.querySelectorAll('a, button, .btn, .service-card, .why-card, .project-card, .process-step').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+    });
+
+    /* === NAVBAR SCROLL === */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    /* === MOBILE NAV === */
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    /* === PARTICLES CANVAS === */
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2.5 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.4;
+        this.speedY = (Math.random() - 0.5) * 0.4;
+        this.opacity = Math.random() * 0.5 + 0.15;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+      }
+      draw() {
+        ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 120; i++) {
+      particles.push(new Particle());
+    }
+
+    function drawConnections() {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 120) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(255, 255, 255, ${0.06 * (1 - dist / 120)})`;
+            ctx.lineWidth = 0.5;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => { p.update(); p.draw(); });
+      drawConnections();
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    /* === HERO GSAP ANIMATIONS === */
+    const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    heroTl
+      .from('#heroTagline', { opacity: 0, y: 40, duration: 0.8 })
+      .from('#heroTitle span', { opacity: 0, y: 50, duration: 0.8, stagger: 0.15 }, '-=0.4')
+      .from('#heroSubtitle', { opacity: 0, y: 30, duration: 0.6 }, '-=0.3')
+      .from('#heroButtons .btn', { opacity: 0, y: 20, duration: 0.5, stagger: 0.15 }, '-=0.2')
+      .from('.scroll-arrow', { opacity: 0, duration: 0.4 }, '-=0.1');
+
+    /* === WHY ME SCROLL ANIMATIONS === */
+    gsap.from('#whyGrid .why-card', {
+      scrollTrigger: { trigger: '#whyGrid', start: 'top 80%' },
+      opacity: 0,
+      y: 40,
+      stagger: 0.15,
+      duration: 0.6,
+      ease: 'power3.out'
+    });
+
+    gsap.from('#whyTitle', {
+      scrollTrigger: { trigger: '#whyTitle', start: 'top 85%' },
+      opacity: 0,
+      y: 30,
+      duration: 0.5,
+      ease: 'power3.out'
+    });
+
+    /* === COUNTER ANIMATION === */
+    function animateCounter(el, target) {
+      let current = 0;
+      const step = Math.ceil(target / 50);
+      const interval = setInterval(() => {
+        current += step;
+        if (current >= target) { current = target; clearInterval(interval); }
+        el.textContent = current;
+      }, 25);
+    }
+
+    ScrollTrigger.create({
+      trigger: '#counterRow',
+      start: 'top 85%',
+      once: true,
+      onEnter: () => {
+        animateCounter(document.getElementById('countProjects'), 50);
+        animateCounter(document.getElementById('countYears'), 3);
+        animateCounter(document.getElementById('countSatisfaction'), 100);
+      }
+    });
+
+    /* === SERVICIOS SCROLL ANIMATION === */
+    const serviciosTl = gsap.timeline({
+      scrollTrigger: { trigger: '#servicios', start: 'top 70%' }
+    });
+    serviciosTl
+      .from('#servicios .section-title', { opacity: 0, y: 30, duration: 0.6 }, '-=0.3')
+      .from('.service-card', {
+        opacity: 0,
+        y: 40,
+        stagger: 0.1,
+        duration: 0.6,
+        ease: 'power3.out'
+      }, '-=0.2');
+
+    /* === PROCESS SCROLL ANIMATION === */
+    gsap.from('.process-step', {
+      scrollTrigger: { trigger: '#process', start: 'top 75%' },
+      opacity: 0,
+      y: 40,
+      stagger: 0.15,
+      duration: 0.6,
+      ease: 'power3.out'
+    });
+
+    /* === PROYECTOS SCROLL ANIMATION === */
+    gsap.from('.project-card', {
+      scrollTrigger: { trigger: '#proyectos', start: 'top 75%' },
+      opacity: 0,
+      y: 40,
+      stagger: 0.15,
+      duration: 0.6,
+      ease: 'power3.out'
+    });
+
+    /* === CTA SCROLL ANIMATION === */
+    const ctaTl = gsap.timeline({
+      scrollTrigger: { trigger: '#cta', start: 'top 80%' }
+    });
+    ctaTl
+      .from('#ctaTitle', { opacity: 0, y: 30, duration: 0.6, ease: 'power3.out' })
+      .from('#ctaSub', { opacity: 0, y: 20, duration: 0.5, ease: 'power3.out' }, '-=0.3')
+      .from('#ctaButtons .cta-btn', { opacity: 0, y: 20, duration: 0.4, stagger: 0.12, ease: 'power3.out' }, '-=0.2');
+
+    /* === PARALLAX PARTICLES === */
+    gsap.to('#particles-canvas', {
+      scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true },
+      y: -120,
+      ease: 'none'
+    });
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      particles.forEach(p => p.reset());
+    });
+  </script>
+</body>
+</html>
